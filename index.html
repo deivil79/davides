@@ -1,48 +1,161 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103c34"><title>Malatao · Los tres David</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e8e7d9;color:#103c34;font:17px/1.48 system-ui,sans-serif}main{max-width:570px;margin:auto;background:#faf7ec;min-height:100vh;box-shadow:0 0 70px #112c2320}header{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;background:#103c34;color:#fff4d8}b.tag,small,summary{font:bold 12px/1.5 system-ui;letter-spacing:1.6px;text-transform:uppercase}small{color:#93401f}section{padding:22px}h1,h2{font: bold 40px/1 Georgia;margin:9px 0 18px;letter-spacing:-1.3px}h2{font-size:30px}p{margin:10px 0 17px}button,input,select{font:inherit;padding:13px;border:1px solid #b5c6b7;border-radius:12px;width:100%;margin:5px 0;background:white;color:inherit}button{background:#124b3e;font-weight:700;color:white;border:0;cursor:pointer}button:disabled{opacity:.52}button:active{transform:scale(.98)}button.alt{color:#103c34;background:#e3e9da}button.hot{background:#b24420}button.team{text-align:left;display:flex;justify-content:space-between;padding:15px 19px}details{border-top:1px solid #c9cbbb;padding:15px 0;margin-top:12px}summary{cursor:pointer;padding:6px 0}article{background:#eeeadd;border-radius:15px;padding:17px;margin:12px 0}footer{padding:0 22px 24px;font-size:14px}svg{display:block;width:100%;height:auto}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.dots{display:flex;gap:5px;margin:0 0 18px}.dots i{flex:1;background:#dbdecc;height:6px;border-radius:9px}.dots .fill{background:#c25427}output{display:block;font-weight:bold;color:#983b17}#time{font-variant-numeric:tabular-nums}#radar{max-width:275px;margin:auto}strong.big{font:bold 54px Georgia;display:block;text-align:center}li{margin:8px 0}label{display:block;margin:8px 0}a{color:inherit}#status{font-size:13px}hr{border:0;border-top:1px solid #ccc}
-</style>
+.paper{padding:18px;background:repeating-linear-gradient(#f7e9ca,#f7e9ca 27px,#dbcca9 28px);font:19px/28px Georgia;border-left:4px solid #b44623;box-shadow:1px 5px 13px #38302112}.paper button{font:600 15px system-ui}.fine,#attribution{font-size:14px}#map:not(:empty){position:relative;overflow:hidden;aspect-ratio:1;background:#90a49c}input[type=checkbox]{width:21px;height:21px;vertical-align:middle}#live{margin:0 20px}label{overflow-wrap:anywhere}select{font-size:16px}button:focus-visible{outline:3px solid #cd622b}header{font-size:14px}#bearing{font-weight:bold} [hidden]{display:none!important}</style>
 <main><header><b class="tag">✦ &nbsp; MALATAO</b><span id="time">SAN DAVID · 29 DIC</span></header>
-<div id="app"></div><footer><details><summary>Guía de organización</summary>
-<p>Usad un móvil por patrulla. Repartid adultos y amigos entre las tres. Acordad un punto de regreso, una hora límite y un tramo seguro de sendero. No hay premio por correr.</p>
+<div id="app"></div><details id="live" hidden><summary>Marcador en directo · beta</summary><p>Opcional. Una patrulla crea una sala y las otras dos introducen su código. Mantened la pestaña anfitriona abierta. Tras una recarga, volved a enlazar. Solo se comparten patrulla, progreso y puntos. PeerJS y su CDN requieren internet y pueden recibir la IP. Compartid el código solo con el grupo.</p><div id="connect"><button onclick="join(true)">Crear sala</button><input id="room" aria-label="Código de sala" placeholder="8 cifras de otra patrulla" maxlength="8" inputmode="numeric"><button onclick="join(false)" class="alt">Unirme</button></div><b id="net"></b><div id="board"></div><button hidden id="leave" onclick="disconnect()">Desconectar</button></details><footer><details><summary>Guía de organización</summary>
+<p><a href="./kit.html">Abrir el kit imprimible de sobres y guardiana</a></p><p>Usad un móvil por patrulla. Repartid adultos y amigos entre las tres. Acordad un punto de regreso, una hora límite y un tramo seguro de sendero. No hay premio por correr.</p>
 <p>Antes de salir, abrid el juego con cobertura y comprobad el aviso sin conexión. Probad el ensayo y después pulsad «Terminar ensayo». En el inicio real, fijad la base junto a las mesas. Salid con 3 minutos de separación.</p>
 <p>Duración orientativa de 60 a 90 minutos. Los umbrales son distancias en línea recta desde la mesa. Caminad por el mismo sendero hasta la tercera prueba y regresad por él. Si el tramo se curva, hay barro o el GPS falla, usad el paso manual. Nunca persigáis una señal fuera del camino.</p>
 <p>El móvil cambia de manos en cada parada. Turnad navegación, fotos, pistas y portavocía. Haced las fotos con la cámara normal, sin captar a desconocidos. Una persona de la base valida las pruebas de campo. Cada acierto suma 100, una pista resta 15 y revelar la respuesta resta 50 en total. El paso manual no penaliza.</p>
 <p>Al cierre, reunid los tres resultados en un teléfono. Para preparar un cofre físico opcional, consultad el código en privado.</p>
-<details><summary>Solo dirección · contiene el final</summary>Cuadra 3, Bosque 7, Río 4. Ajusta el candado a 374. Guarda dentro tres sobres con recuerdos o premios y un mensaje para cada David.</details>
-<p>La posición y el progreso solo se guardan en este navegador. No se envían a ningún servidor. El reinicio elimina la partida de este móvil.</p></details>
+<details><summary>Solo dirección · contiene el final</summary>Despacho de la guardiana para leer al final. «No huyó, lo dejaron LIBRE. Esa es vuestra palabra. Ordenad las cifras desde la cuadra, cruzando el bosque hasta llegar al río».<br>Cuadra 3, Bosque 7, Río 4. Ajusta el candado a 374. Guarda dentro tres sobres con recuerdos o premios y un mensaje para cada David.</details>
+<p>La partida es local. Solo si activáis la ortofoto se consultan teselas de la zona. El marcador opcional envía puntos y progreso a la sala. El reinicio elimina la partida de este móvil.</p></details>
 <div id="status">Comprobando modo sin conexión…</div><div id="reset"></div></footer></main>
 <script>
-const el=id=>document.getElementById(id), key='malatao-v1',names=['La Cuadra','El Bosque','El Río'],digits=[3,7,4]
+const el=id=>document.getElementById(id), key='malatao-v2',names=['La Cuadra','El Bosque','El Río'],digits=[3,7,4]
 let s={},watch=null,pos=null,notice='',durable=true
 try{s=JSON.parse(localStorage.getItem(key))||{}}catch{durable=false}
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{durable=false;el('reset').textContent='Sin almacenamiento. Mantén abierta la página.'}}
+function save(){broadcast();try{localStorage.setItem(key,JSON.stringify(s))}catch{durable=false;el('reset').textContent='Sin almacenamiento. Mantén abierta la página.'}}
 const art=`<svg viewBox="0 0 500 205" role="img" aria-label="Un caballo al atardecer entre pinos y sierras"><defs><path id="pine" d="M0 0l-14 32h7l-14 18h10l-18 25h25v18h8V75h25L11 50h10L7 32h7Z"/></defs><path fill="#f3c58b" d="M0 0h500v205H0z"/><circle cx="318" cy="85" r="64" fill="#ffefbb"/><path fill="#ce7850" d="M0 55L89 89 162 56 297 122 421 66 500 89V205H0"/><path fill="#6c8a6c" d="M0 78L141 133 210 105 316 144 500 69V205H0"/><g fill="#103c34"><use href="#pine" transform="translate(40 14) scale(1.9)"/><use href="#pine" transform="translate(98 72) scale(1.24)"/><use href="#pine" transform="translate(456 22) scale(1.95)"/><use href="#pine" transform="translate(402 82) scale(1.1)"/><path d="M0 146Q95 178 203 161T500 153V205H0Z"/><path d="M186 109Q173 96 144 119L167 115 147 130Q170 130 185 116L180 132 154 148 147 157 158 155 193 141 205 125 219 128 194 155 204 155 229 132 256 128 281 155 293 154 268 121 300 119 311 137 317 132 306 108 275 106 292 78 312 85 318 79 302 60 302 46 294 55 288 46 287 56Q264 57 245 84L265 74 245 96Q199 81 186 109"/></g><path fill="none" stroke="#f27535" stroke-width="4" d="M305 69Q304 89 281 89C240 67 210 66 173 79T89 68"/></svg>`
 const missions=[
-['La herradura rota','Ida · primera curva segura',45,'Fotografiad un detalle fijo del camino en primer plano y otro general. Guardad la vista amplia en secreto. En la base, otro equipo tendrá que reconocerlo.',
-['En una fila de 16 postes se atan caballos en el primero, el último y cada tres intervalos entre ellos. ¿Cuántos caballos hay?', '6','Cuenta los postes 1, 4, 7…'],
-['En un sendero hay 9 árboles separados 4 metros entre sí. ¿Cuántos metros hay entre el primero y el último?', '32','Hay un hueco menos que árboles.'],
-['Un caballo deja cuatro huellas por zancada. Ves 30 huellas y sabes que el barro borró otras dos. ¿Cuántas zancadas completas dio?', '8','Reconstruye primero el total.']],
+['La herradura rota','Ida · primera parada segura',45,'Fotografiad un detalle fijo del camino en primer plano y otro general. Guardad la vista amplia en secreto. En la base, otro equipo tendrá que reconocerlo.',
+["En el plano, escala 1:2500, dos marcas distan 7,2 cm. El rodeo real añade un 25 %. ¿Cuántos metros se caminan?","225","Un centímetro equivale a 25 m. Añade la cuarta parte."],
+["Croquis a escala 1:5000. El primer tramo mide 3,6 cm y el segundo 2,4 cm. Un atajo ahorra un quinto del recorrido. ¿Cuántos metros quedan?","240","Seis centímetros equivalen a 300 m. Conserva cuatro quintos."],
+["El plano indica 4,8 cm a escala 1:2500. Habéis recorrido tres octavos. ¿Cuántos metros faltan?","75","Cada centímetro son 25 m. Quedan cinco octavos."]],
 ['El testigo mudo','Ida · segunda parada',100,'Buscad dos hojas distintas sin arrancarlas. Una persona describe una sin señalarla. Las demás tienen 30 segundos para identificarla. Cambiad de portavoz.',
-['Los vigilantes llegaron en este orden. Ada antes que Bruno, Ciro después de Bruno y Dana antes que Ada. ¿Quién llegó en tercer lugar?','bruno','Escribe los nombres desde Dana.'],
-['Tres jinetes entraron de uno en uno. Luz llegó justo antes de Sol. Mar no fue la última. ¿Quién llegó segunda?','luz','Luz y Sol forman un bloque.'],
-['Un rastro apunta al norte. Gira a la derecha, después media vuelta y por último a la izquierda. ¿Hacia qué punto cardinal sigue?','sur','Después de la media vuelta miras al oeste.']],
+["Sobre un mapa con norte arriba, avanzas 60 m a 090°, 80 m a 000° y 60 m a 270°. ¿Qué rumbo en grados te devuelve directo al inicio?","180","Este y oeste se anulan. Quedas al norte."],
+["Desde la cuadra avanzas 40 m al norte y 40 m al oeste. ¿Con qué rumbo en grados vuelves en línea recta? El norte es 0° y el este 90°.","135","La vuelta apunta justo entre el este y el sur."],
+["Vas 60 m al este, 80 al sur y 20 al norte. ¿Qué rumbo en grados devuelve al origen? Mide desde el norte en sentido horario.","315","Quedas 60 m al este y 60 al sur. Regresa hacia el noroeste."]],
 ['La señal del oficial','Última parada de ida',155,'Grabad un parte de radio de 15 segundos con un relincho, una pista falsa y la frase «Avisad al oficial». Participa toda la patrulla. Al acabar, dad la vuelta.',
-['Leed solo las posiciones impares, empezando en la primera. C U U R E L R I D O A. ¿Qué perdió el jinete?','cuerda','Tacha la segunda letra y luego una sí y otra no.'],
-['Leed solo las posiciones impares. G A A R L S O M P I E. ¿A qué ritmo huía?','galope','Empieza por G y salta una letra cada vez.'],
-['Leed solo las posiciones impares. J U I A N S E P T R E. ¿Quién dio la alarma?','jinete','Lee la primera, tercera y quinta…']],
+["Parte roto · «LOU / AAL / ZZ_». Copiad las tres filas una debajo de otra. Leed por columnas de arriba abajo. ¿De qué color era el lazo?","azul","La primera columna dice LAZ. Ignora el guion bajo y separa LAZO."],
+["Parte roto · «PRS / UTU / EAR». Copiad las filas una debajo de otra. Leed por columnas de arriba abajo. ¿Qué punto cardinal sigue a PUERTA?","sur","La primera columna dice PUE. El orden de las filas figura en el parte."],
+["Parte roto · «PBM / ULA / EOR». Copiad las filas una debajo de otra. Leed por columnas de arriba abajo. ¿Qué palabra de tres letras sigue a PUEBLO?","mar","Las primeras dos columnas deberían formar PUEBLO."]],
 ['Falsa alarma','Vuelta · a mitad del regreso',85,'Haced una foto que parezca el cartel de una película de aventuras. Una persona debe parecer diminuta por perspectiva. Manteneos en el camino.',
-['Un reloj adelanta 3 minutos cada hora real. Al mediodía está en hora. A las 16:00 reales, ¿cuántos minutos lleva de adelanto?','12','Han transcurrido cuatro horas.'],
-['El caballo recorre 600 metros en 4 minutos. Al mismo ritmo, ¿cuántos minutos tarda en recorrer 1,5 km?','10','Calcula metros por minuto.'],
-['La patrulla sale a las 11:47 y vuelve a las 12:23. ¿Cuántos minutos ha estado fuera?','36','Suma los minutos antes y después de las doce.']],
+["Solo una frase es cierta. El mozo dice «está en el pinar». La vigía dice «no está en el pinar». El oficial dice «no está en el puente». ¿Dónde está?","puente","Las dos primeras se contradicen. La tercera tiene que ser falsa."],
+["Solo una frase es cierta. «Está en el corral». «Está en el molino». «No está en el corral». Si los lugares posibles son corral y molino, ¿cuál es?","corral","Primera y tercera ya aportan una verdad. La segunda es falsa."],
+["Dos frases son ciertas. «El caballo no pasó por el vado». «Sí pasó por el vado». «Se detuvo en la venta». ¿Dónde sabemos que se detuvo?","venta","Una de las dos primeras es falsa. La tercera debe ser cierta."]],
 ['El último rastro','Vuelta · junto a las mesas',25,'Enseñad la foto de detalle a otra patrulla o a la persona de la base. Pedidle que identifique el lugar y enseñad luego el plano general. Reproducid vuestro parte de radio.',
-['El caballo llevaba una herradura por pata. Perdió una en la fuga. ¿Cuántas conserva?','3','Resta una a cuatro.'],
-['Lee las iniciales de Monte, Arena, Luna, Arroyo, Trote, Agua, Olivo. ¿Cuántas letras tiene el nombre de la casa forestal?','7','Cuenta las palabras.'],
-['Doce huellas repartidas por igual en tres tramos. ¿Cuántas hay en cada tramo?','4','Divide entre tres.']]
+["Buscad una cifra del 1 al 9. Triplicada y aumentada en 5 da el doble de 7. ¿Qué cifra firma vuestro parte?","3","Resta 5 a 14 y divide entre 3."],
+["Mi cifra está entre 1 y 9. Su cuadrado termina en 9 y es mayor que 25. ¿Cuál es la cifra?","7","Los cuadrados que terminan en 9 son 9 y 49."],
+["El número de huellas es el doble de la cifra buscada. Al sumarle a ese número el cuadrado de la cifra se obtiene 24. ¿Qué cifra es?","4","Ensaya cifras entre 1 y 5 hasta cumplir x² + 2x = 24."]]
 ]
+const parts=[
+ 'Al alba hallé la puerta cerrada. La cuerda seguía en la argolla, cortada de un tajo. Buscad una señal que los demás puedan reconocer a la vuelta.',
+ 'El croquis del oficial pone el norte donde sale el sol. Alguien quiere que sigamos una pista falsa. Orientad el plano antes de seguir.',
+ 'Interceptamos un parte de tres líneas. La última transmisión acaba en un relincho. Descifradla y volved por el mismo sendero.',
+ 'Los testigos no se ponen de acuerdo. Una imagen puede engañar tanto como un testimonio. Preparad vuestra propia ilusión.',
+ 'La guardiana conoce el final de la historia. Reunid los tres informes y preguntadle por qué la cuerda quedó en la argolla.'
+]
+const clean=v=>v.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/°$/,'')
+function speak(){
+ if(!window.speechSynthesis){el('voice').textContent='Lee el parte en voz alta';return}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+ let u=new SpeechSynthesisUtterance(parts[s.i]);u.lang='es-ES';u.rate=.93
+ u.onerror=()=>{if(el('voice'))el('voice').textContent='Lee el parte en voz alta'}
+ speechSynthesis.speak(u)
+}
+function dispatch(i){
+ const note=i===1?'En parado, usad la brújula del móvil o un mapa orientado. Señalad el norte y un objeto al este. Los desplazamientos del acertijo se hacen solo en papel. ': ''
+ return '<div class="paper"><small>Archivo de ficción · parte 0'+(i+1)+'</small><p>'+parts[i]+'</p><button class="alt" id="voice" onclick="speak()">▶ Escuchar o detener el parte</button></div>'+(note?'<p>'+note+'</p>':'')
+}
+function distance(i){return (s.long?[80,180,300,140,25]:[45,100,155,85,25])[i]}
+function setup(){return '<label><small>Recorrido de la patrulla</small><select id="route"><option value="short">Corto · giro a 155 m de la base</option><option value="long">Extendido · giro a 300 m de la base</option></select></label><p class="fine">Todos debéis elegir el mismo recorrido. Son radios GPS, no distancias caminadas.</p>'}
+function tileMap(){
+ if(!s.base||!el('map'))return
+ let [lat,lon]=s.base,z=s.long?16:17,n=2**z,phi=lat*Math.PI/180
+ let x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(phi))/Math.PI)/2*n
+ let meters=40075016.69*Math.cos(phi)/n,span=1.5,px=320/span
+ let box=el('map');box.innerHTML=''
+ for(let a=Math.floor(x-span/2);a<=Math.floor(x+span/2);a++)
+ for(let b=Math.floor(y-span/2);b<=Math.floor(y+span/2);b++){
+ let img=new Image();img.referrerPolicy='no-referrer'
+ img.style.cssText='position:absolute;width:66.72%;height:66.72%;left:'+((a-x)/span*100+50)+'%;top:'+((b-y)/span*100+50)+'%'
+ img.onerror=()=>{if(el('attribution'))el('attribution').textContent='Ortofoto incompleta. Usa el radar local.'}
+ img.src='https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX='+z+'&TILECOL='+a+'&TILEROW='+b
+ box.append(img)
+ }
+ box.insertAdjacentHTML('beforeend','<svg style="position:relative" viewBox="-160 -160 320 320"><g id="overlay"></g></svg>')
+ box.dataset.scale=px/meters;overlay()
+}
+function overlay(){
+ if(!el('overlay')||!s.base)return
+ let k=+el('map').dataset.scale
+ let [x,y]=pos?xy(pos):[0,0]
+ el('overlay').innerHTML='<circle r="'+distance(s.i)*k+'" stroke="white" stroke-width="2" stroke-dasharray="5 4" fill="none"/><polyline fill="none" stroke="#ff8723" stroke-width="4" points="'+s.track.map(t=>t.map(v=>v*k).join(',')).join(' ')+'"/><rect x="-6" y="-6" width="12" height="12" stroke="white" fill="#103c34"/>'+(pos&&pos[2]<=35?'<circle cx="'+x*k+'" cy="'+y*k+'" r="6" fill="#107cf0" stroke="white" stroke-width="2"/>':'')+'<text x="-149" y="-133" fill="white" stroke="black" paint-order="stroke">↑ N</text>'
+}
+function mapUI(){return '<details><summary>Ortofoto del IGN · opcional</summary>Requiere cobertura. Al cargar, el IGN recibe las teselas de la zona de la base. El punto azul es vuestra posición. La línea naranja indica el rastro.'+btn('Cargar ortofoto','tileMap()','alt')+'<div id="map"></div><div id="attribution">Ortofoto PNOA máxima actualidad © IGN · CC BY 4.0</div></details><div id="bearing"></div>'}
+function finalScene(){
+ if(s.won)return art+'<h2>¡El caballo volvió!</h2><p>«Yo corté la cuerda», confesó el oficial. «La casa ardía. Le abrí paso y fue él quien encontró a los guardas. Dejé que todos creyeran que lo había atado mal».</p><p>En la última página hay tres firmas. Las tres dicen David. Abrid el cofre y que cada capitán cuente qué hizo alguien de otra patrulla para merecer su parte del premio.</p><small>Fin del relato de ficción · Feliz santo</small>'
+ return '<h2>El pacto de los tres</h2><small>Vuestra cifra</small><strong class="big">'+digits[s.team]+'</strong><p>Reunid las tres patrullas. La guardiana debe leer su despacho y daros la palabra que falta. Si no imprimisteis el kit, que ella abra la guía al pie.</p>'+(s.demo?'<article>Ensayo · usa la palabra LIBRE y la clave 374. En la salida, cada patrulla aporta una cifra.</article>':'')+'<form onsubmit="unlock();return false"><label>Palabra de la guardiana<input id="secret" required autocomplete="off"></label><label>Las tres cifras en orden<input id="code" required inputmode="numeric" maxlength="3"></label><output id="msg"></output><button class="hot">Abrir el cofre</button></form>'
+}
+function seal(){
+ let i=s.i
+ if(i>2||!s.cards||s.demo||s.sealed)return ''
+ return '<article><b>Sello de campo 0'+(i+1)+'</b><p>Pedid al responsable la tarjeta '+(i+1)+'. Leed el QR con la cámara de otro móvil o abrid el doblez de papel.</p><form onsubmit="stamp();return false"><input aria-label="Sello" id="stamp" required placeholder="Palabra del sello"><output id="warn"></output><button>Validar sello</button></form>'+btn('Tarjeta perdida · validar con adulto','skipStamp()','alt')+'</article>'
+}
+function skipStamp(){if(confirm('¿El responsable autoriza el paso sin tarjeta?')){s.sealed=true;save();render()}}
+function stamp(){if(clean(el('stamp').value)!==['brida','aguja','tinta'][s.i]){el('warn').textContent='Comprobad el número de la tarjeta.';return}s.sealed=true;save();render()}
+let roomFrame=null,scores={},roomID='',info=''
+function showScores(){
+ if(!el('board'))return
+ let rows=Object.values(scores).sort((a,b)=>b.points-a.points)
+ el('board').innerHTML=rows.map(r=>'<p><b>'+names[r.team]+'</b> · '+r.i+'/5 · '+r.points+' pts</p>').join('')
+ el('net').textContent=info
+ for(let r of rows)if(r.i===5&&r.team!==s.team&&el('p'+r.team)&&!el('p'+r.team).value)el('p'+r.team).value=r.points
+}
+function broadcast(){
+ if(!roomFrame||s.team==null)return
+ let r={team:s.team,i:s.i,points:s.points}
+ scores[s.team]=r;roomFrame.contentWindow.postMessage(r,'*');showScores()
+}
+function disconnect(){
+ roomFrame?.remove();roomFrame=null;scores={};roomID='';info=''
+ el('connect').hidden=false;el('leave').hidden=true;showScores()
+}
+function join(host){
+ let code=host?String(10000000+crypto.getRandomValues(new Uint32Array(1))[0]%90000000):el('room').value.trim()
+ if(!/^\d{8}$/.test(code)){el('net').textContent='Escribe los ocho dígitos de la sala.';return}
+ roomID=code;info='Conectando…';showScores()
+ el('connect').hidden=true;el('leave').hidden=false
+ let frame=roomFrame=document.createElement('iframe')
+ frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer'
+ frame.srcdoc='<meta name="referrer" content="no-referrer"><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"><'+'/script><script>('+relay.toString()+')('+host+',"'+code+'")<'+'/script>'
+ document.body.append(frame)
+ setTimeout(()=>{if(roomFrame===frame&&info==='Conectando…'){info='No hay conexión. Usad la clasificación manual.';showScores()}},14000)
+}
+function relay(host,code){
+ const emit=a=>parent.postMessage(a,'*'), peers=new Set(),latest=new Map()
+ const send=()=>{for(const c of peers)if(c.open)for(const r of latest.values())c.send(r)}
+ function attach(c){
+ c.on('open',()=>{peers.add(c);emit('ok');send()})
+ c.on('data',r=>{
+ if(!r||![0,1,2].includes(r.team)||!Number.isInteger(r.i)||r.i<0||r.i>5||!Number.isInteger(r.points)||r.points<0||r.points>500)return
+ emit(r);if(host){latest.set(r.team,r);send()}
+ })
+ c.on('close',()=>{peers.delete(c);emit('lost')});c.on('error',()=>emit('lost'))
+ }
+ window.onmessage=e=>{if(e.source===parent){latest.set(e.data.team,e.data);send()}}
+ if(!window.Peer){emit('error');return}
+ let id='malatao2-'+code,peer=host?new Peer(id):new Peer()
+ peer.on('error',()=>emit('error'))
+ peer.on('open',()=>{if(host)emit('ready');else attach(peer.connect(id,{reliable:true}))})
+ if(host)peer.on('connection',attach)
+}
+window.addEventListener('message',e=>{
+ if(!roomFrame||e.source!==roomFrame.contentWindow)return
+ let r=e.data
+ if(typeof r==='string'){
+ info=({ready:'Sala '+roomID+' · esperando equipos',ok:'Sala '+roomID+' · enlace abierto',lost:'Un enlace se cerró. Comprobad los puntos al final.',error:'No se pudo conectar. Usad el cierre manual.'})[r]||''
+ if(r==='ready'||r==='ok')broadcast()
+ }else if(r&&[0,1,2].includes(r.team)&&r.team!==s.team&&Number.isInteger(r.i)&&r.i>=0&&r.i<=5&&Number.isInteger(r.points)&&r.points>=0&&r.points<=500){
+ scores[r.team]={team:r.team,i:r.i,points:r.points}
+ }
+ showScores()
+})
 function btn(label,fn,cl=''){return '<button class="'+cl+'" onclick="'+fn+'">'+label+'</button>'}
-function start(team,demo){s={team,demo,i:0,points:0,start:Date.now(),open:demo,track:[]};save();render();if(!demo)gps()}
-function reset(){if(!s.demo&&!confirm('¿Borrar la partida y la base de este teléfono?'))return;stop();s={};pos=null;notice='';save();render()}
+function start(team,demo){s={team,demo,long:el("route")?.value==="long",cards:!!el("cards")?.checked,i:0,points:0,start:Date.now(),open:demo,track:[]};save();render();if(!demo)gps()}
+function reset(){if(!s.demo&&!confirm('¿Borrar la partida y la base de este teléfono?'))return;disconnect();stop();s={};pos=null;notice='';save();render()}
 function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
 function gps(){
  if(!navigator.geolocation){notice='GPS no disponible. Usa el paso manual.';radar();return}
@@ -52,7 +165,7 @@ function gps(){
  if(s.base&&pos[2]<=35){
  const [x,y]=xy(pos),d=Math.hypot(x,y)
  if(s.track.length===0||Math.hypot(x-s.track.at(-1)[0],y-s.track.at(-1)[1])>9){s.track.push([x,y]);s.track=s.track.slice(-150);save()}
- if(!s.open&&s.i<5&&(s.i<3?d>=missions[s.i][2]:d<=missions[s.i][2])){s.open=true;save();render();return}
+ if(!s.open&&s.i<5&&(s.i<3?d>=distance(s.i):d<=distance(s.i))){s.open=true;save();render();return}
  }
  radar()
  },()=>{notice='Sin señal o permiso. Reintenta o usa el paso manual.';pos=null;radar()},{enableHighAccuracy:true,maximumAge:3000,timeout:14000})
@@ -64,16 +177,18 @@ function radar(){
  if(!el('geo'))return
  let ready=pos&&pos[2]<=35
  if(el('fix'))el('fix').disabled=!ready
- el('geo').textContent=notice||(!pos?'Activa el GPS junto a la mesa.':(s.base?Math.round(Math.hypot(...xy(pos)))+' m de la base · ':'')+'Precisión ±'+Math.ceil(pos[2])+' m'+(ready?'':' · Espera mejor señal'))
+ el('geo').textContent=(s.manual?'Modo manual':notice)||(!pos?'Activa el GPS junto a la mesa.':(s.base?Math.round(Math.hypot(...xy(pos)))+' m de la base · ':'')+'Precisión ±'+Math.ceil(pos[2])+' m'+(ready?'':' · Espera mejor señal'))
  if(!s.base||!el('radar'))return
- let [x,y]=ready?xy(pos):[0,0],scale=97/Math.max(180,Math.hypot(x,y),...s.track.map(p=>Math.hypot(...p)))
- el('radar').innerHTML=`<circle r="113" fill="#103c34"/><g stroke="#61887a" fill="none"><path d="M-102 0H102M0 -102V102"/><circle r="50"/><circle r="90"/><circle r="${missions[s.i][2]*scale}" stroke="#ffcd75" stroke-dasharray="4 4"/><polyline points="${s.track.map(p=>p.map(a=>a*scale).join(',')).join(' ')}" stroke="white" stroke-width="2"/></g><text y="-91" fill="white" text-anchor="middle" font-size="12">N</text><rect x="-5" y="-5" width="10" height="10" fill="#ffcd75"/>${ready?'<circle cx="'+x*scale+'" cy="'+y*scale+'" r="7" stroke="white" stroke-width="2" fill="#ea6027"/>':''}`
+ let [x,y]=ready?xy(pos):[0,0],scale=97/Math.max(s.long?335:180,Math.hypot(x,y),...s.track.map(p=>Math.hypot(...p)))
+ overlay()
+ if(el('bearing'))el('bearing').textContent=ready&&Math.hypot(x,y)>pos[2]?'Base a rumbo '+(Math.round(Math.atan2(-x,y)*180/Math.PI)+360)%360+'° · vuelve por el camino':'Rumbo incierto cerca de la base'
+ el('radar').innerHTML=`<circle r="113" fill="#103c34"/><g stroke="#61887a" fill="none"><path d="M-102 0H102M0 -102V102"/><circle r="50"/><circle r="90"/><circle r="${distance(s.i)*scale}" stroke="#ffcd75" stroke-dasharray="4 4"/><polyline points="${s.track.map(p=>p.map(a=>a*scale).join(',')).join(' ')}" stroke="white" stroke-width="2"/></g><text y="-91" fill="white" text-anchor="middle" font-size="12">N</text><rect x="-5" y="-5" width="10" height="10" fill="#ffcd75"/>${ready?'<circle cx="'+x*scale+'" cy="'+y*scale+'" r="7" stroke="white" stroke-width="2" fill="#ea6027"/>':''}`
 }
 function hint(){s.help=(s.help||0)+1;save();render()}
 function solve(){
- let a=el('answer').value.toLowerCase().trim()
+ let a=clean(el('answer').value)
  if(a!==missions[s.i][4+s.team][1]){el('msg').textContent='El rastro no encaja. Probad otra vez sin perder puntos.';return}
- s.points+=s.help===2?50:s.help?85:100;s.i++;s.help=0;s.open=s.demo;s.done=false
+ s.points+=s.help===2?50:s.help?85:100;s.i++;s.sealed=false;s.help=0;s.open=s.demo;s.done=false
  if(s.i===5){stop();s.end=Date.now();s.track=[];delete s.base}
  save();render()
 }
@@ -85,38 +200,48 @@ function rank(){
  el('scores').innerHTML=a.map(([n,v],i)=>'<p>'+ (a.findIndex(z=>z[1]===v)+1)+' · '+n+' <b>'+v+' pts</b></p>').join('')
 }
 function unlock(){
- if(el('code').value.trim()!=='374'){el('msg').textContent='Seguid las huellas desde el establo hasta el agua.';return}
+ if(clean(el('secret').value)!=='libre'||el('code').value.trim()!=='374'){el('msg').textContent='Seguid las huellas desde el establo hasta el agua.';return}
  s.won=true;save();render()
 }
 function render(){
+ if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel()
  let h=''
- if(s.team==null)h=art+`<section><small>Expedición 01 &nbsp; / &nbsp; Los tres David</small><h1>El caballo<br>de Malatao</h1><p>El oficial juró que lo había atado bien. Al amanecer solo quedaba una cuerda naranja. Tres patrullas, cinco paradas y un cofre que solo podréis abrir juntos.</p><article><b>Antes de arrancar</b><br>Un móvil y un adulto por patrulla. Empezad junto a la misma mesa. Seguid el sendero, sin carreras ni atajos. El GPS es opcional.</article><small>Elige tu patrulla</small>`+names.map((n,i)=>btn('0'+(i+1)+' &nbsp; '+n+'<span>→</span>','start('+i+',false)','team')).join('')+btn('Ensayar en casa sin GPS','start(0,true)','alt')+'</section>'
+ if(s.team==null)h=art+`<section><small>Expedición 02 &nbsp; / &nbsp; Los tres David</small><h1>El caballo<br>de Malatao</h1><p>El oficial juró que lo había atado bien. Al amanecer solo quedaba una cuerda naranja. Tres patrullas, cinco paradas y un cofre que solo podréis abrir juntos.</p><article><b>Antes de arrancar</b><br>Un móvil y un adulto por patrulla. Empezad junto a la misma mesa. Seguid el sendero, sin carreras ni atajos. El GPS es opcional.</article>`+setup()+`<label><input type="checkbox" id="cards"> Usar sobres QR impresos</label><p class="fine"><a href="./kit.html">Abrir kit de dirección e impresión</a></p><small>Elige tu patrulla</small>`+names.map((n,i)=>btn('0'+(i+1)+' &nbsp; '+n+'<span>→</span>','start('+i+',false)','team')).join('')+btn('Ensayar en casa sin GPS','start(0,true)','alt')+'</section>'
  else {
  let i=s.i
  h='<section><div class="row"><small>'+names[s.team]+'</small><b>'+s.points+' / 500 pts</b></div><div class="dots">'+missions.map((_,j)=>'<i class="'+(j<i?'fill':'')+'"></i>').join('')+'</div>'
  if(i<5){
- let [title,stage,m,task]=missions[i], [q,a,tip]=missions[i][4+s.team]
- h+='<small>0'+(i+1)+' &nbsp; / &nbsp; '+stage+'</small><h2>'+title+'</h2>'
+ let [title,stage,,task]=missions[i], [q,a,tip]=missions[i][4+s.team]
+ let m=distance(i);h+='<small>0'+(i+1)+' &nbsp; / &nbsp; '+stage+'</small><h2>'+title+'</h2>'
  if(!s.open){
  h+=!s.base&&!s.manual?'<p>Junto a la mesa, espera una precisión de 35 m o mejor. Fija aquí el punto de regreso antes de caminar.</p><button id="fix" onclick="base()" disabled>Fijar base aquí</button>':'<p>'+(i<3?'Alejaos hasta al menos ':'Regresad hasta estar a menos de ')+m+' m de la base por el sendero. '+(i===4?'Terminad junto a la mesa.':'Si no llegáis al umbral, usad el paso manual.')+'</p>'
- if(s.base)h+='<svg id="radar" viewBox="-115 -115 230 230" aria-label="Rastro local con norte arriba"></svg><p>Cuadrado dorado · base<br>Punto naranja · móvil<br>Círculo punteado · umbral GPS</p>'
+ if(s.base)h+='<svg id="radar" viewBox="-115 -115 230 230" aria-label="Rastro local con norte arriba"></svg><p>Cuadrado dorado · base<br>Punto naranja · móvil<br>Círculo punteado · umbral GPS</p>'+mapUI()
  h+='<p id="geo" aria-live="polite"></p>'+(s.manual?'':btn('Reintentar GPS','gps()','alt'))+btn(!s.base&&!s.manual?'Empezar sin GPS':'Validar parada manualmente','manual()','alt')+'<p>Sin GPS, haced tres paradas de ida separadas unos 3 minutos y dos al volver. No os acerquéis al agua.</p>'
  }else{
- h+='<article><small>Prueba de campo</small><p>'+task+'</p>'+(s.done?'<b>✓ Prueba validada</b>':btn(s.demo?'Simular prueba completada':'Confirmar prueba en equipo','s.done=true;save();render()'))+'</article>'
+ h+=dispatch(i)
+ if(seal())h+=seal()
+ else h+='<article><small>Prueba de campo</small><p>'+task+'</p>'+(s.done?'<b>✓ Prueba validada</b>':btn(s.demo?'Simular prueba completada':'Confirmar prueba en equipo','s.done=true;save();render()'))+'</article>'
  if(s.done)h+='<form onsubmit="solve();return false"><label for="answer"><b>'+q+'</b></label><input id="answer" required autocomplete="off" placeholder="Una palabra o número"><output id="msg"></output><button>Comprobar respuesta</button></form>'+(s.help?'<p>'+tip+'</p>':'')+(s.help===2?'<article>Respuesta · '+a+'</article>':btn(s.help?'Ver solución · quedan 50 pts':'Pedir pista · quedan 85 pts','hint()','alt'))
  }
  }else{
- h+=s.won?art+'<h2>¡Cofre abierto!</h2><p>«Volví porque oí que llamaban a David y contestaron tres. Con semejante lío, cualquiera se escapa».</p><p>Repartid el botín y haced una foto de las tres patrullas imitando al caballo. ¡Feliz santo!</p>':'<h2>Vuestra cifra</h2><strong class="big">'+digits[s.team]+'</strong><p>Reunid las tres cifras. El caballo salió del establo, cruzó entre los árboles y terminó junto al agua.</p><form onsubmit="unlock();return false"><input aria-label="Clave del cofre" id="code" inputmode="numeric" maxlength="3" placeholder="Tres cifras"><output id="msg"></output><button class="hot">Abrir el cofre</button></form>'
- h+='<article><b>Clasificación conjunta</b><p>En un solo teléfono, anotad las puntuaciones de los otros dos. Los empates se comparten.</p><form onsubmit="rank();return false">'+names.map((n,j)=>'<label>'+n+'<input id="p'+j+'" required type="number" min="250" max="500" step="5" '+(j===s.team?'readonly value="'+s.points+'"':'')+'></label>').join('')+'<button>Clasificar</button></form><div id="scores"></div></article>'
+ h+=finalScene()
+ h+='<article><b>Clasificación conjunta</b><p>En un solo teléfono, anotad las puntuaciones de los otros dos. Los empates se comparten.</p><form onsubmit="rank();return false">'+names.map((n,j)=>'<label>'+n+'<input id="p'+j+'" required type="number" min="250" max="500" step="5" '+(j===s.team?'readonly value="'+s.points+'"':scores[j]?.i===5?'value="'+scores[j].points+'"':'')+'></label>').join('')+'<button>Clasificar</button></form><div id="scores"></div></article>'
  }
  h+='</section>'
  }
- el('app').innerHTML=h;el('reset').innerHTML=s.team==null?'':btn(s.demo?'Terminar ensayo':'Borrar partida de este móvil','reset()','alt')
+ el('live').hidden=s.team==null||s.demo;el('app').innerHTML=h;el('reset').innerHTML=s.team==null?'':btn(s.demo?'Terminar ensayo':'Borrar partida de este móvil','reset()','alt')
  if(!durable)el('reset').insertAdjacentHTML('beforeend','Sin almacenamiento. Mantén abierta la página.')
  clock();radar();window.scrollTo(0,0)
 }
 render();setInterval(clock,1000)
 if(s.start&&!s.end&&!s.demo&&!s.manual)gps()
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>el('status').textContent='✓ Juego disponible sin conexión en este navegador').catch(()=>el('status').textContent='Mantén abierta esta pestaña. Sin copia offline.')
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+ const c=await caches.open('malatao-v2.0.1')
+ for(let i=0;i<12;i++){
+ if(await c.match('./index.html')&&await c.match('./kit.html')){el('status').textContent='✓ Expedición 02 y kit disponibles sin conexión';return}
+ await new Promise(resolve=>setTimeout(resolve,750))
+ }
+ el('status').textContent='Copia sin conexión pendiente. Recarga con cobertura.'
+}).catch(()=>el('status').textContent='Mantén abierta esta pestaña. Sin copia offline.')
 else el('status').textContent='Mantén abierta esta pestaña durante el juego.'
 </script></html>
