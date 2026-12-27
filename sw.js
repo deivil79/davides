@@ -1,8 +1,17 @@
-const name='malatao-v1'
-const page=new URL('index.html',self.registration.scope).href
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.add(page)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+const name='malatao-v2.0.1'
+const root=self.registration.scope
+const page=root+'index.html',kit=root+'kit.html'
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(name)
+ await c.addAll([page,kit].map(url=>new Request(url,{cache:'reload'})))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const id of await caches.keys())if(id!==name&&id.startsWith('malatao-v'))await caches.delete(id)
+ await self.clients.claim()
+})()))
 self.addEventListener('fetch',e=>{
- if(e.request.mode==='navigate' && [page,self.registration.scope].includes(e.request.url.split('?')[0]))
- e.respondWith(fetch(e.request).catch(()=>caches.open(name).then(c=>c.match(page))))
+ const url=e.request.url.split('?')[0]
+ if(e.request.mode==='navigate'&&[page,root,kit].includes(url))
+ e.respondWith(caches.open(name).then(c=>c.match(url===kit?kit:page)).then(r=>r||fetch(e.request)))
 })
