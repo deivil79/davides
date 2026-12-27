@@ -1,0 +1,122 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103c34"><title>Malatao · Los tres David</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e7d9;color:#103c34;font:17px/1.48 system-ui,sans-serif}main{max-width:570px;margin:auto;background:#faf7ec;min-height:100vh;box-shadow:0 0 70px #112c2320}header{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;background:#103c34;color:#fff4d8}b.tag,small,summary{font:bold 12px/1.5 system-ui;letter-spacing:1.6px;text-transform:uppercase}small{color:#93401f}section{padding:22px}h1,h2{font: bold 40px/1 Georgia;margin:9px 0 18px;letter-spacing:-1.3px}h2{font-size:30px}p{margin:10px 0 17px}button,input,select{font:inherit;padding:13px;border:1px solid #b5c6b7;border-radius:12px;width:100%;margin:5px 0;background:white;color:inherit}button{background:#124b3e;font-weight:700;color:white;border:0;cursor:pointer}button:disabled{opacity:.52}button:active{transform:scale(.98)}button.alt{color:#103c34;background:#e3e9da}button.hot{background:#b24420}button.team{text-align:left;display:flex;justify-content:space-between;padding:15px 19px}details{border-top:1px solid #c9cbbb;padding:15px 0;margin-top:12px}summary{cursor:pointer;padding:6px 0}article{background:#eeeadd;border-radius:15px;padding:17px;margin:12px 0}footer{padding:0 22px 24px;font-size:14px}svg{display:block;width:100%;height:auto}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.dots{display:flex;gap:5px;margin:0 0 18px}.dots i{flex:1;background:#dbdecc;height:6px;border-radius:9px}.dots .fill{background:#c25427}output{display:block;font-weight:bold;color:#983b17}#time{font-variant-numeric:tabular-nums}#radar{max-width:275px;margin:auto}strong.big{font:bold 54px Georgia;display:block;text-align:center}li{margin:8px 0}label{display:block;margin:8px 0}a{color:inherit}#status{font-size:13px}hr{border:0;border-top:1px solid #ccc}
+</style>
+<main><header><b class="tag">✦ &nbsp; MALATAO</b><span id="time">SAN DAVID · 29 DIC</span></header>
+<div id="app"></div><footer><details><summary>Guía de organización</summary>
+<p>Usad un móvil por patrulla. Repartid adultos y amigos entre las tres. Acordad un punto de regreso, una hora límite y un tramo seguro de sendero. No hay premio por correr.</p>
+<p>Antes de salir, abrid el juego con cobertura y comprobad el aviso sin conexión. Probad el ensayo y después pulsad «Terminar ensayo». En el inicio real, fijad la base junto a las mesas. Salid con 3 minutos de separación.</p>
+<p>Duración orientativa de 60 a 90 minutos. Los umbrales son distancias en línea recta desde la mesa. Caminad por el mismo sendero hasta la tercera prueba y regresad por él. Si el tramo se curva, hay barro o el GPS falla, usad el paso manual. Nunca persigáis una señal fuera del camino.</p>
+<p>El móvil cambia de manos en cada parada. Turnad navegación, fotos, pistas y portavocía. Haced las fotos con la cámara normal, sin captar a desconocidos. Una persona de la base valida las pruebas de campo. Cada acierto suma 100, una pista resta 15 y revelar la respuesta resta 50 en total. El paso manual no penaliza.</p>
+<p>Al cierre, reunid los tres resultados en un teléfono. Para preparar un cofre físico opcional, consultad el código en privado.</p>
+<details><summary>Solo dirección · contiene el final</summary>Cuadra 3, Bosque 7, Río 4. Ajusta el candado a 374. Guarda dentro tres sobres con recuerdos o premios y un mensaje para cada David.</details>
+<p>La posición y el progreso solo se guardan en este navegador. No se envían a ningún servidor. El reinicio elimina la partida de este móvil.</p></details>
+<div id="status">Comprobando modo sin conexión…</div><div id="reset"></div></footer></main>
+<script>
+const el=id=>document.getElementById(id), key='malatao-v1',names=['La Cuadra','El Bosque','El Río'],digits=[3,7,4]
+let s={},watch=null,pos=null,notice='',durable=true
+try{s=JSON.parse(localStorage.getItem(key))||{}}catch{durable=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{durable=false;el('reset').textContent='Sin almacenamiento. Mantén abierta la página.'}}
+const art=`<svg viewBox="0 0 500 205" role="img" aria-label="Un caballo al atardecer entre pinos y sierras"><defs><path id="pine" d="M0 0l-14 32h7l-14 18h10l-18 25h25v18h8V75h25L11 50h10L7 32h7Z"/></defs><path fill="#f3c58b" d="M0 0h500v205H0z"/><circle cx="318" cy="85" r="64" fill="#ffefbb"/><path fill="#ce7850" d="M0 55L89 89 162 56 297 122 421 66 500 89V205H0"/><path fill="#6c8a6c" d="M0 78L141 133 210 105 316 144 500 69V205H0"/><g fill="#103c34"><use href="#pine" transform="translate(40 14) scale(1.9)"/><use href="#pine" transform="translate(98 72) scale(1.24)"/><use href="#pine" transform="translate(456 22) scale(1.95)"/><use href="#pine" transform="translate(402 82) scale(1.1)"/><path d="M0 146Q95 178 203 161T500 153V205H0Z"/><path d="M186 109Q173 96 144 119L167 115 147 130Q170 130 185 116L180 132 154 148 147 157 158 155 193 141 205 125 219 128 194 155 204 155 229 132 256 128 281 155 293 154 268 121 300 119 311 137 317 132 306 108 275 106 292 78 312 85 318 79 302 60 302 46 294 55 288 46 287 56Q264 57 245 84L265 74 245 96Q199 81 186 109"/></g><path fill="none" stroke="#f27535" stroke-width="4" d="M305 69Q304 89 281 89C240 67 210 66 173 79T89 68"/></svg>`
+const missions=[
+['La herradura rota','Ida · primera curva segura',45,'Fotografiad un detalle fijo del camino en primer plano y otro general. Guardad la vista amplia en secreto. En la base, otro equipo tendrá que reconocerlo.',
+['En una fila de 16 postes se atan caballos en el primero, el último y cada tres intervalos entre ellos. ¿Cuántos caballos hay?', '6','Cuenta los postes 1, 4, 7…'],
+['En un sendero hay 9 árboles separados 4 metros entre sí. ¿Cuántos metros hay entre el primero y el último?', '32','Hay un hueco menos que árboles.'],
+['Un caballo deja cuatro huellas por zancada. Ves 30 huellas y sabes que el barro borró otras dos. ¿Cuántas zancadas completas dio?', '8','Reconstruye primero el total.']],
+['El testigo mudo','Ida · segunda parada',100,'Buscad dos hojas distintas sin arrancarlas. Una persona describe una sin señalarla. Las demás tienen 30 segundos para identificarla. Cambiad de portavoz.',
+['Los vigilantes llegaron en este orden. Ada antes que Bruno, Ciro después de Bruno y Dana antes que Ada. ¿Quién llegó en tercer lugar?','bruno','Escribe los nombres desde Dana.'],
+['Tres jinetes entraron de uno en uno. Luz llegó justo antes de Sol. Mar no fue la última. ¿Quién llegó segunda?','luz','Luz y Sol forman un bloque.'],
+['Un rastro apunta al norte. Gira a la derecha, después media vuelta y por último a la izquierda. ¿Hacia qué punto cardinal sigue?','sur','Después de la media vuelta miras al oeste.']],
+['La señal del oficial','Última parada de ida',155,'Grabad un parte de radio de 15 segundos con un relincho, una pista falsa y la frase «Avisad al oficial». Participa toda la patrulla. Al acabar, dad la vuelta.',
+['Leed solo las posiciones impares, empezando en la primera. C U U R E L R I D O A. ¿Qué perdió el jinete?','cuerda','Tacha la segunda letra y luego una sí y otra no.'],
+['Leed solo las posiciones impares. G A A R L S O M P I E. ¿A qué ritmo huía?','galope','Empieza por G y salta una letra cada vez.'],
+['Leed solo las posiciones impares. J U I A N S E P T R E. ¿Quién dio la alarma?','jinete','Lee la primera, tercera y quinta…']],
+['Falsa alarma','Vuelta · a mitad del regreso',85,'Haced una foto que parezca el cartel de una película de aventuras. Una persona debe parecer diminuta por perspectiva. Manteneos en el camino.',
+['Un reloj adelanta 3 minutos cada hora real. Al mediodía está en hora. A las 16:00 reales, ¿cuántos minutos lleva de adelanto?','12','Han transcurrido cuatro horas.'],
+['El caballo recorre 600 metros en 4 minutos. Al mismo ritmo, ¿cuántos minutos tarda en recorrer 1,5 km?','10','Calcula metros por minuto.'],
+['La patrulla sale a las 11:47 y vuelve a las 12:23. ¿Cuántos minutos ha estado fuera?','36','Suma los minutos antes y después de las doce.']],
+['El último rastro','Vuelta · junto a las mesas',25,'Enseñad la foto de detalle a otra patrulla o a la persona de la base. Pedidle que identifique el lugar y enseñad luego el plano general. Reproducid vuestro parte de radio.',
+['El caballo llevaba una herradura por pata. Perdió una en la fuga. ¿Cuántas conserva?','3','Resta una a cuatro.'],
+['Lee las iniciales de Monte, Arena, Luna, Arroyo, Trote, Agua, Olivo. ¿Cuántas letras tiene el nombre de la casa forestal?','7','Cuenta las palabras.'],
+['Doce huellas repartidas por igual en tres tramos. ¿Cuántas hay en cada tramo?','4','Divide entre tres.']]
+]
+function btn(label,fn,cl=''){return '<button class="'+cl+'" onclick="'+fn+'">'+label+'</button>'}
+function start(team,demo){s={team,demo,i:0,points:0,start:Date.now(),open:demo,track:[]};save();render();if(!demo)gps()}
+function reset(){if(!s.demo&&!confirm('¿Borrar la partida y la base de este teléfono?'))return;stop();s={};pos=null;notice='';save();render()}
+function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
+function gps(){
+ if(!navigator.geolocation){notice='GPS no disponible. Usa el paso manual.';radar();return}
+ stop();notice='Buscando posición…';radar()
+ watch=navigator.geolocation.watchPosition(p=>{
+ pos=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];notice=''
+ if(s.base&&pos[2]<=35){
+ const [x,y]=xy(pos),d=Math.hypot(x,y)
+ if(s.track.length===0||Math.hypot(x-s.track.at(-1)[0],y-s.track.at(-1)[1])>9){s.track.push([x,y]);s.track=s.track.slice(-150);save()}
+ if(!s.open&&s.i<5&&(s.i<3?d>=missions[s.i][2]:d<=missions[s.i][2])){s.open=true;save();render();return}
+ }
+ radar()
+ },()=>{notice='Sin señal o permiso. Reintenta o usa el paso manual.';pos=null;radar()},{enableHighAccuracy:true,maximumAge:3000,timeout:14000})
+}
+function xy(p){return [(p[1]-s.base[1])*111320*Math.cos(s.base[0]*Math.PI/180),(s.base[0]-p[0])*111320]}
+function base(){if(!pos||pos[2]>35)return;s.base=pos.slice();save();render()}
+function manual(){if((s.base||s.manual)&&!confirm('¿Está el equipo en una parada segura y el adulto valida el paso?'))return;if(!s.base&&!s.manual){s.manual=true;stop();notice='Modo manual. Caminad hasta la primera parada.'}else s.open=true;save();render()}
+function radar(){
+ if(!el('geo'))return
+ let ready=pos&&pos[2]<=35
+ if(el('fix'))el('fix').disabled=!ready
+ el('geo').textContent=notice||(!pos?'Activa el GPS junto a la mesa.':(s.base?Math.round(Math.hypot(...xy(pos)))+' m de la base · ':'')+'Precisión ±'+Math.ceil(pos[2])+' m'+(ready?'':' · Espera mejor señal'))
+ if(!s.base||!el('radar'))return
+ let [x,y]=ready?xy(pos):[0,0],scale=97/Math.max(180,Math.hypot(x,y),...s.track.map(p=>Math.hypot(...p)))
+ el('radar').innerHTML=`<circle r="113" fill="#103c34"/><g stroke="#61887a" fill="none"><path d="M-102 0H102M0 -102V102"/><circle r="50"/><circle r="90"/><circle r="${missions[s.i][2]*scale}" stroke="#ffcd75" stroke-dasharray="4 4"/><polyline points="${s.track.map(p=>p.map(a=>a*scale).join(',')).join(' ')}" stroke="white" stroke-width="2"/></g><text y="-91" fill="white" text-anchor="middle" font-size="12">N</text><rect x="-5" y="-5" width="10" height="10" fill="#ffcd75"/>${ready?'<circle cx="'+x*scale+'" cy="'+y*scale+'" r="7" stroke="white" stroke-width="2" fill="#ea6027"/>':''}`
+}
+function hint(){s.help=(s.help||0)+1;save();render()}
+function solve(){
+ let a=el('answer').value.toLowerCase().trim()
+ if(a!==missions[s.i][4+s.team][1]){el('msg').textContent='El rastro no encaja. Probad otra vez sin perder puntos.';return}
+ s.points+=s.help===2?50:s.help?85:100;s.i++;s.help=0;s.open=s.demo;s.done=false
+ if(s.i===5){stop();s.end=Date.now();s.track=[];delete s.base}
+ save();render()
+}
+function clock(){if(!s.start){el('time').textContent='SAN DAVID · 29 DIC';return}
+ let t=Math.max(0,Math.floor(((s.end||Date.now())-s.start)/1000))
+ el('time').textContent=(s.demo?'Ensayo · ':'')+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function rank(){
+ const a=names.map((n,i)=>[n,Number(el('p'+i).value)]).sort((a,b)=>b[1]-a[1])
+ el('scores').innerHTML=a.map(([n,v],i)=>'<p>'+ (a.findIndex(z=>z[1]===v)+1)+' · '+n+' <b>'+v+' pts</b></p>').join('')
+}
+function unlock(){
+ if(el('code').value.trim()!=='374'){el('msg').textContent='Seguid las huellas desde el establo hasta el agua.';return}
+ s.won=true;save();render()
+}
+function render(){
+ let h=''
+ if(s.team==null)h=art+`<section><small>Expedición 01 &nbsp; / &nbsp; Los tres David</small><h1>El caballo<br>de Malatao</h1><p>El oficial juró que lo había atado bien. Al amanecer solo quedaba una cuerda naranja. Tres patrullas, cinco paradas y un cofre que solo podréis abrir juntos.</p><article><b>Antes de arrancar</b><br>Un móvil y un adulto por patrulla. Empezad junto a la misma mesa. Seguid el sendero, sin carreras ni atajos. El GPS es opcional.</article><small>Elige tu patrulla</small>`+names.map((n,i)=>btn('0'+(i+1)+' &nbsp; '+n+'<span>→</span>','start('+i+',false)','team')).join('')+btn('Ensayar en casa sin GPS','start(0,true)','alt')+'</section>'
+ else {
+ let i=s.i
+ h='<section><div class="row"><small>'+names[s.team]+'</small><b>'+s.points+' / 500 pts</b></div><div class="dots">'+missions.map((_,j)=>'<i class="'+(j<i?'fill':'')+'"></i>').join('')+'</div>'
+ if(i<5){
+ let [title,stage,m,task]=missions[i], [q,a,tip]=missions[i][4+s.team]
+ h+='<small>0'+(i+1)+' &nbsp; / &nbsp; '+stage+'</small><h2>'+title+'</h2>'
+ if(!s.open){
+ h+=!s.base&&!s.manual?'<p>Junto a la mesa, espera una precisión de 35 m o mejor. Fija aquí el punto de regreso antes de caminar.</p><button id="fix" onclick="base()" disabled>Fijar base aquí</button>':'<p>'+(i<3?'Alejaos hasta al menos ':'Regresad hasta estar a menos de ')+m+' m de la base por el sendero. '+(i===4?'Terminad junto a la mesa.':'Si no llegáis al umbral, usad el paso manual.')+'</p>'
+ if(s.base)h+='<svg id="radar" viewBox="-115 -115 230 230" aria-label="Rastro local con norte arriba"></svg><p>Cuadrado dorado · base<br>Punto naranja · móvil<br>Círculo punteado · umbral GPS</p>'
+ h+='<p id="geo" aria-live="polite"></p>'+(s.manual?'':btn('Reintentar GPS','gps()','alt'))+btn(!s.base&&!s.manual?'Empezar sin GPS':'Validar parada manualmente','manual()','alt')+'<p>Sin GPS, haced tres paradas de ida separadas unos 3 minutos y dos al volver. No os acerquéis al agua.</p>'
+ }else{
+ h+='<article><small>Prueba de campo</small><p>'+task+'</p>'+(s.done?'<b>✓ Prueba validada</b>':btn(s.demo?'Simular prueba completada':'Confirmar prueba en equipo','s.done=true;save();render()'))+'</article>'
+ if(s.done)h+='<form onsubmit="solve();return false"><label for="answer"><b>'+q+'</b></label><input id="answer" required autocomplete="off" placeholder="Una palabra o número"><output id="msg"></output><button>Comprobar respuesta</button></form>'+(s.help?'<p>'+tip+'</p>':'')+(s.help===2?'<article>Respuesta · '+a+'</article>':btn(s.help?'Ver solución · quedan 50 pts':'Pedir pista · quedan 85 pts','hint()','alt'))
+ }
+ }else{
+ h+=s.won?art+'<h2>¡Cofre abierto!</h2><p>«Volví porque oí que llamaban a David y contestaron tres. Con semejante lío, cualquiera se escapa».</p><p>Repartid el botín y haced una foto de las tres patrullas imitando al caballo. ¡Feliz santo!</p>':'<h2>Vuestra cifra</h2><strong class="big">'+digits[s.team]+'</strong><p>Reunid las tres cifras. El caballo salió del establo, cruzó entre los árboles y terminó junto al agua.</p><form onsubmit="unlock();return false"><input aria-label="Clave del cofre" id="code" inputmode="numeric" maxlength="3" placeholder="Tres cifras"><output id="msg"></output><button class="hot">Abrir el cofre</button></form>'
+ h+='<article><b>Clasificación conjunta</b><p>En un solo teléfono, anotad las puntuaciones de los otros dos. Los empates se comparten.</p><form onsubmit="rank();return false">'+names.map((n,j)=>'<label>'+n+'<input id="p'+j+'" required type="number" min="250" max="500" step="5" '+(j===s.team?'readonly value="'+s.points+'"':'')+'></label>').join('')+'<button>Clasificar</button></form><div id="scores"></div></article>'
+ }
+ h+='</section>'
+ }
+ el('app').innerHTML=h;el('reset').innerHTML=s.team==null?'':btn(s.demo?'Terminar ensayo':'Borrar partida de este móvil','reset()','alt')
+ if(!durable)el('reset').insertAdjacentHTML('beforeend','Sin almacenamiento. Mantén abierta la página.')
+ clock();radar();window.scrollTo(0,0)
+}
+render();setInterval(clock,1000)
+if(s.start&&!s.end&&!s.demo&&!s.manual)gps()
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>el('status').textContent='✓ Juego disponible sin conexión en este navegador').catch(()=>el('status').textContent='Mantén abierta esta pestaña. Sin copia offline.')
+else el('status').textContent='Mantén abierta esta pestaña durante el juego.'
+</script></html>
