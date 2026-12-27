@@ -9,7 +9,7 @@
 <script>
 'use strict'
 const $=id=>document.getElementById(id),B=(title,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+title+'</button>'
-const teams=['Rastro','Frecuencia','Órbita'],tags=['Huellas','Radio','Fotografía'],key='senal56-v3',cacheID='senal56-310'
+const teams=['Rastro','Frecuencia','Órbita'],tags=['Huellas','Radio','Fotografía'],key='senal56-v3',cacheID='senal56-311'
 let s=null,tab=0,toastTimer,watch=null,fix=null,map=null,marker=null,pathLine=null,tiles=null,air=null,photos={},scores={},wantPhoto=null,trial=[],tick=null,speech=null,mode='topo'
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4200)}
@@ -48,7 +48,7 @@ null,
 const ranges=[[30,55,80,105,130,155,135,110,85,60,35,20],[45,90,145,200,250,300,260,210,160,110,60,25]]
 const sealCodes=['M31','F72','O46']
 function home(){
- return '<small>29 DIC · Los tres David</small><h1>SEÑAL <span class="orange">56</span></h1><p>Un caballo desaparecido. Tres relojes que no coinciden. Y una voz que vuelve a sonar setenta años después. ¿Quién cortó la cuerda de Malatao?</p><article><div class="row"><b>12 misiones</b><b>3 equipos</b><b>75–120 min</b></div><p class="muted">Un adulto y un móvil por patrulla. Usad el mismo recorrido y la misma mesa de salida. Repartid brújula, narración, cámara y memoria. Cambiad de operador cada dos pruebas.</p><label>Vuelta al alcanzar el radio de<select id="route"><option value="0">155 m · corto</option><option value="1">300 m · extendido</option></select></label></article><small>Escoge una patrulla distinta en cada móvil</small>'+teams.map((n,j)=>B('0'+(j+1)+' · '+n+'<span>'+tags[j]+' ↗</span>','start('+j+')','team')).join('')+B('Ensayo sin pistas del caso','start(0,true)','alt')+'<details><summary>Preparar la salida</summary><p>Partid con tres minutos de diferencia. Acordad un único camino de ida y vuelta y una hora máxima de regreso. Nunca sigáis el GPS fuera del camino. Si un radio no se alcanza, autorizad el paso manual. No crucéis carreteras ni os aproximéis al agua.</p><p>Una persona será la guardiana. Puede ir en cualquier equipo. Al final pide un argumento a cada patrulla, comparte un recuerdo y da la palabra que resulte de leer las iniciales de Luz, Isla, Bosque, Río y Estrella. Guardad la sorpresa.</p><p>Preparad papel y lápiz. El cofre físico es opcional y conserva la combinación de la V2. La sala y el mapa requieren conexión. Podéis jugar sin ellos. Las fotos se pierden al recargar, pero la partida se conserva en este navegador.</p></details>'
+ return '<small>29 DIC · Los tres David</small><h1>SEÑAL <span class="orange">56</span></h1><p>Un caballo desaparecido. Tres relojes que no coinciden. Y una voz que vuelve a sonar setenta años después. ¿Quién cortó la cuerda de Malatao?</p><article><div class="row"><b>12 misiones</b><b>3 equipos</b><b>75–120 min</b></div><p class="muted">Un adulto y un móvil por patrulla. Usad el mismo recorrido y la misma mesa de salida. Repartid brújula, narración, cámara y memoria. Cambiad de operador cada dos pruebas.</p><label>Vuelta tras la sexta misión · radio de<select id="route"><option value="0">155 m · corto</option><option value="1">300 m · extendido</option></select></label></article><small>Escoge una patrulla distinta en cada móvil</small>'+teams.map((n,j)=>B('0'+(j+1)+' · '+n+'<span>'+tags[j]+' ↗</span>','start('+j+')','team')).join('')+B('Ensayo sin pistas del caso','start(0,true)','alt')+'<details><summary>Preparar la salida</summary><p>Partid con tres minutos de diferencia. Acordad un único camino de ida y vuelta y una hora máxima de regreso. Nunca sigáis el GPS fuera del camino. Si un radio no se alcanza, autorizad el paso manual. No crucéis carreteras ni os aproximéis al agua.</p><p>Una persona será la guardiana. Puede ir en cualquier equipo. Al final pide un argumento a cada patrulla, comparte un recuerdo y da su palabra secreta. Consultad el mensaje del organizador antes de salir.</p><p>Preparad papel y lápiz. El cofre físico es opcional y conserva la combinación de la V2. La sala y el mapa requieren conexión. Podéis jugar sin ellos. Las fotos se pierden al recargar, pero la partida se conserva en este navegador.</p></details>'
 }
 function start(team,demo=false){s={team,demo,long:+$('route').value,i:0,pts:0,help:0,start:Date.now(),trail:[],open:demo,manual:demo,log:[],bonus:0};save();draw()}
 function reset(){if(s.demo||confirm('¿Borrar solo esta partida y sus fotos de este móvil?')){stopGPS();leave();photos={};scores={};s=null;fix=null;save();go(0)}}
@@ -173,7 +173,7 @@ function layer(m){
 
 let frame=null,host=false,room='',links=[],requests=[],myPin='',statusLine='',sentAt=0
 function gallery(){
- return '<h2>Mural de campo</h2><p>Fotografiad objetos o sombras. Evitad caras de menores y datos personales. Cada foto se reduce a 760 px y se vuelve a codificar. No se guarda en GitHub. Se pierde al recargar.</p><article><label>Elegir una foto o hacerla con el móvil<input type="file" accept="image/*" onchange="prepare(this)"></label><div id="preview"></div></article><p class="muted">Solo enviad fotos con permiso. Las copias recibidas pueden conservarse en otros dispositivos. Si la sala falla, mostrad las imágenes en la mesa.</p><div id="wall"></div>'
+ return '<h2>Mural de campo</h2><p>Fotografiad objetos o sombras. Evitad caras de menores y datos personales. Cada foto se reduce a 760 px y se vuelve a codificar. No se guarda en GitHub. Se pierde al recargar.</p><article><label>Elegir una foto o hacerla con el móvil<input type="file" accept="image/*" onchange="prepare(this)"></label><div id="preview"></div></article><p class="muted">Si falla la sala, guardad la foto local y pulsad Compartir o descargar. Solo enviad fotos con permiso. Las copias recibidas pueden conservarse en otros dispositivos. Si la sala falla, mostrad las imágenes en la mesa.</p><div id="wall"></div>'
 }
 async function prepare(input){
  let f=input.files[0];if(!f)return
@@ -187,6 +187,15 @@ async function prepare(input){
  wantPhoto=data
  $('preview').innerHTML='<img class="shot" alt="Vista previa" src="'+data+'">'+B('Guardar solo en este móvil','publish(false)','alt')+B('Enviar a la sala','publish(true)')
  }catch{notify('No se pudo leer. Probad una foto JPEG más pequeña.')}finally{URL.revokeObjectURL(url)}
+}
+async function shareShot(id){
+ let p=photos[id];if(!p)return
+ let raw=atob(p.data.split(',')[1]),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0))
+ let file=new File([bytes],'Malatao-'+teams[p.team]+'-'+(p.i+1)+'.jpg',{type:'image/jpeg'})
+ try{
+ if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Malatao · '+teams[p.team]});return}
+ let link=document.createElement('a');link.download=file.name;link.href=p.data;link.click()
+ }catch(e){if(e.name!=='AbortError')notify('Puedes guardar la imagen manteniéndola pulsada.')}
 }
 function publish(share){
  if(!wantPhoto)return
@@ -202,7 +211,7 @@ function again(id){
 }
 function wall(){
  if(!$('wall'))return
- $('wall').innerHTML=Object.values(photos).reverse().map(p=>'<article><small>'+teams[p.team]+' · '+chapters[p.i][0]+'</small><img class="shot" alt="Foto de campo" src="'+p.data+'">'+(p.team===s.team?B(p.local?'Enviar a la sala':'Reenviar foto',"again('"+p.id+"')",'alt'):'')+B('Quitar de este móvil',"removePhoto('"+p.id+"')",'alt')+'</article>').join('')||'Todavía no hay fotos.'
+ $('wall').innerHTML=Object.values(photos).reverse().map(p=>'<article><small>'+teams[p.team]+' · '+chapters[p.i][0]+'</small><img class="shot" alt="Foto de campo" src="'+p.data+'">'+(p.team===s.team?B(p.local?'Enviar a la sala':'Reenviar foto',"again('"+p.id+"')",'alt'):'')+B('Compartir o descargar',"shareShot('"+p.id+"')",'alt')+B('Quitar de este móvil',"removePhoto('"+p.id+"')",'alt')+'</article>').join('')||'Todavía no hay fotos.'
 }
 function removePhoto(id){delete photos[id];wall()}
 function score(){return {kind:'score',i:s.i,team:s.team,points:s.pts}}
@@ -242,12 +251,12 @@ function connect(create){
  let f=frame=document.createElement('iframe');f.hidden=true;f.setAttribute('sandbox','allow-scripts');f.referrerPolicy='no-referrer'
  f.srcdoc='<meta name="referrer" content="no-referrer"><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"><'+'/script><script>('+relay.toString()+')('+host+',"'+room+'",'+s.team+')<'+'/script>'
  document.body.append(f);updateRoom()
- setTimeout(()=>{if(frame===f&&statusLine==='Conectando…'){statusLine='Sin conexión. Podéis jugar en local.';updateRoom()}},18000)
+ setTimeout(()=>{if(frame===f&&['Conectando…','Buscando al anfitrión…'].includes(statusLine)){statusLine='Sin conexión. Podéis jugar en local.';updateRoom()}},18000)
 }
 function relay(host,room,me){
  const emit=r=>parent.postMessage(r,'*'), peers=new Map(),pending=new Map(),latest=new Map(),id='senal56-v3-'+room
  if(!window.Peer)return emit('error')
- let peer=host?new Peer(id):new Peer(),up=null
+ let peer=new Peer(host?id:'senal56-guest-'+crypto.getRandomValues(new Uint32Array(3)).join('-')),up=null
  function state(){emit({kind:'links',list:[...peers.keys()]})}
  function send(r,skip){for(let [n,c] of peers)if(n!==skip&&c.open)c.send(r)}
  function valid(r){return r&&[0,1,2].includes(r.team)&&Number.isInteger(r.i)&&r.i>=0&&r.i<=12&&(r.kind==='score'?Number.isInteger(r.points)&&r.points>=0&&r.points<=1200:r.kind==='photo'&&typeof r.data==='string'&&r.data.length<360001&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(r.data)&&typeof r.id==='string'&&/^[a-f0-9-]{36}$/.test(r.id)&&r.i<12)}
@@ -273,6 +282,7 @@ function relay(host,room,me){
  peer.on('open',()=>{
  if(host)return emit('ready')
  const pin=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000)
+ emit('calling')
  let c=up=peer.connect(id,{reliable:true,metadata:{team:me,pin}})
  c.on('open',()=>emit({kind:'pin',pin}))
  c.on('data',r=>{if(r?.kind==='ok'&&!peers.size&&[0,1,2].includes(r.team)&&r.team!==me)listen(c,r.team)})
@@ -291,7 +301,7 @@ function relay(host,room,me){
 window.addEventListener('message',e=>{
  if(!frame||e.source!==frame.contentWindow||!s)return
  let r=e.data
- if(typeof r==='string'){statusLine=({ready:'Lista. Admitid solo distintivos verificados.',lost:'Se cerró el enlace.',error:'No se pudo enlazar. Salid y reintentad o usad el modo local.'})[r]||'';if(r==='ready')sendScore()}
+ if(typeof r==='string'){statusLine=({calling:'Buscando al anfitrión…',ready:'Lista. Admitid solo distintivos verificados.',lost:'Se cerró el enlace.',error:'No se pudo enlazar. Salid y reintentad o usad el modo local.'})[r]||'';if(r==='ready')sendScore()}
  else if(r?.kind==='links'&&Array.isArray(r.list)){links=r.list;statusLine=links.length?'Conectados · '+links.length:'Esperando equipos';sendScore()}
  else if(r?.kind==='pin'&&/^\d{4}$/.test(r.pin)){myPin=r.pin;statusLine='Mostrad el distintivo al anfitrión'}
  else if(r?.kind==='cancel')requests=requests.filter(p=>p.pin!==r.pin)
