@@ -1,4 +1,4 @@
-const id='landerillo-313',root=self.registration.scope,page=root+'index.html'
+const id='landerillo-410',root=self.registration.scope,page=root+'index.html'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const store=await caches.open(id)
  await store.add(new Request(page,{cache:'reload'}))
