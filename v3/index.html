@@ -9,7 +9,7 @@
 <script>
 'use strict'
 const $=id=>document.getElementById(id),B=(title,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+title+'</button>'
-const teams=['Rastro','Frecuencia','Órbita'],tags=['Huellas','Radio','Fotografía'],key='senal56-v3',cacheID='senal56-311'
+const teams=['Rastro','Frecuencia','Órbita'],tags=['Huellas','Radio','Fotografía'],key='senal56-v3',cacheID='senal56-312'
 let s=null,tab=0,toastTimer,watch=null,fix=null,map=null,marker=null,pathLine=null,tiles=null,air=null,photos={},scores={},wantPhoto=null,trial=[],tick=null,speech=null,mode='topo'
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4200)}
@@ -17,7 +17,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{notify('No
 const norm=x=>x.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f°]/g,'').replace(/\s+/g,' ')
 const chapters=[
 ['La cuerda','El informe oficial dice que un caballo escapó por un mal nudo. Alguien ha dejado una bolsa con un trozo de cuerda. El extremo está liso, sin fibras arrancadas.','Haced un plano detalle de tres objetos que parezcan una pista. Esconded una letra M en la composición.','La cuerda muestra un corte limpio.'],
-['Ojos en el cielo','La foto aérea del 56 cubre el mismo monte que hoy. El cuaderno de la guarda menciona una pista que ya no se ve. ¿Seguirá bajo los pinos?','En Mapa, comparad 1956 y hoy. Describid una forma que se conserve y un cambio posible. Sin mapa, comparad el suelo despejado y bajo las copas. Que otra persona proponga una explicación distinta.','Un camino puede dejar de verse sin haber desaparecido.'],
+['Ojos en el cielo','La foto aérea del 56 cubre el mismo monte que hoy. El cuaderno de la guarda menciona una pista que ya no se ve. ¿Seguirá bajo los pinos?','En Mapa, elegid un cruce o un claro. Comparad 1956–57 con el Interministerial y luego este con el PNOA actual. ¿En qué intervalo cambió más? Defendedlo con un detalle visible. Sin mapa, comparad el suelo despejado y bajo las copas. Que otra persona proponga una explicación distinta.','Un camino puede dejar de verse sin haber desaparecido.'],
 ['El falso norte','El norte del croquis apunta al este. El oficial dibujó a toda prisa o quería despistar a alguien.','Una persona señala el norte sin consultar el móvil. Otra lo comprueba con la brújula o con un mapa orientado. Indicad dónde quedaría el oeste. Haced los cálculos sin moveros.','La flecha del croquis está girada 90° en sentido horario.'],
 ['La radio muda','La guarda transmite una secuencia y la señal se pierde. Solo hay un intento por turno, así que repartid los símbolos entre el equipo.','Elegid a quien va a pulsar. Los demás le dictan la secuencia de memoria al desaparecer.','La estación seguía emitiendo durante la supuesta fuga.'],
 ['El doble','Han llegado dos fotos del mismo jinete. En una mide menos que una piña. Alguien ha jugado con la perspectiva.','Haced que una piña, una mano o una hoja parezca sostener a una persona diminuta. Podéis usar una silueta de papel. Compartid la foto desde Fotos si queréis.','Una foto sin referencia de escala engaña.'],
@@ -138,7 +138,7 @@ function updatePosition(){
  if(marker)marker.setLatLng(fix.slice(0,2))
  if($('radar'))$('radar').innerHTML='<svg style="display:block;max-height:225px;width:100%" viewBox="-110 -110 220 220"><g fill="none" stroke="#698c7d"><circle r="95"/><path d="M-95 0H95M0 -95V95"/><circle r="'+dist()*k+'" stroke="#bdfa82" stroke-dasharray="4 4"/><polyline stroke="#fa9" points="'+s.trail.map(p=>[(p[1]-s.base[1])*111320*Math.cos(s.base[0]*Math.PI/180)*k,(s.base[0]-p[0])*111320*k].join(',')).join(' ')+'"/></g><text y="-91" fill="white" text-anchor="middle">N</text><rect x="-4" y="-4" width="8" height="8" fill="white"/><circle cx="'+x*k+'" cy="'+(-y*k)+'" r="6" fill="orange"/></svg><small>■ Mesa · naranja / posición</small>'
 }
-function mapPanel(){return '<h2>Atlas temporal</h2><div id="position"></div><p class="muted">El mapa solicita imágenes de la zona al IGN. Leaflet se carga desde unpkg. El radar de la misión funciona aparte. Sin base GPS se abre una vista general de Cartaya.</p>'+(!s.maps?B('Cargar cartografía en línea','enableMap()'):'<label>Capa<select id="layer" onchange="layer(this.value)">'+[['topo','Topográfico MTN'],['now','PNOA actual'],['past','Vuelo americano B · 1956–57'],['mix','Comparar 1956–57 / actual']].map(([id,t])=>'<option value="'+id+'" '+(mode===id?'selected':'')+'>'+t+'</option>').join('')+'</select></label><div id="chart"></div><div id="blend" hidden><label>Actual ↔ 1956–57 · opacidad histórica<input type="range" min="0" max="100" value="50" oninput="air?.setOpacity(this.value/100)"></label></div><output id="mapmsg"></output><p class="muted">© IGN España · MTN, PNOA MA y vuelo americano serie B. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Blanco = mesa, naranja = posición, círculo = radio de la etapa.</p>'+B('Centrar base','centerMap()','alt')+B('Reintentar','draw()','alt'))+B('Volver a la misión','go(0)')}
+function mapPanel(){return '<h2>Atlas temporal</h2><div id="position"></div><p class="muted">El mapa solicita imágenes de la zona al IGN. Leaflet se carga desde unpkg. El radar de la misión funciona aparte. Sin base GPS se abre una vista general de Cartaya.</p>'+(!s.maps?B('Cargar cartografía en línea','enableMap()'):'<label>Capa<select id="layer" onchange="layer(this.value)">'+[['topo','Topográfico MTN'],['now','PNOA actual'],['past','Vuelo americano B · 1956–57'],['inter','Interministerial · 1973–86'],['mix','1956–57 / PNOA actual'],['interNow','Interministerial / actual'],['early','1956–57 / Interministerial']].map(([id,t])=>'<option value="'+id+'" '+(mode===id?'selected':'')+'>'+t+'</option>').join('')+'</select></label><div id="chart"></div><div id="blend" hidden><label><span id="epochs"></span><input type="range" min="0" max="100" value="50" oninput="fadeEpoch(this.value)"></label></div><output id="mapmsg"></output><p class="muted">© IGN España · MTN, PNOA MA, vuelo americano serie B e Interministerial. Los intervalos indican campañas, no la fecha exacta de cada toma. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Blanco = mesa, naranja = posición, círculo = radio de la etapa.</p>'+B('Centrar base','centerMap()','alt')+B('Reintentar','draw()','alt'))+B('Volver a la misión','go(0)')}
 function enableMap(){s.maps=true;save();draw()}
 function centerMap(){map?.setView(s.base||[37.28,-7.15],s.base?16:12)}
 function loadMap(){
@@ -158,16 +158,32 @@ function initMap(){
  }
  layer(mode)
 }
+const epochs={now:'PNOA actual',past:'1956–57',inter:'Interministerial'}
+const comparisons={mix:['now','past'],interNow:['now','inter'],early:['inter','past']}
+let opacity56=50
+function fadeEpoch(value){
+ opacity56=Number(value)
+ const pair=comparisons[mode]
+ if(!pair)return
+ $('epochs').textContent=epochs[pair[0]]+' '+(100-opacity56)+' % ↔ '+epochs[pair[1]]+' '+opacity56+' %'
+ air?.setOpacity(opacity56/100)
+}
+function atlasSource(id,opacity=1){
+ const topo=id==='topo'
+ if(id==='past'||id==='inter')return L.tileLayer.wms('https://www.ign.es/wms/pnoa-historico',{layers:id==='past'?'AMS_1956-1957':'Interministerial_1973-1986',format:'image/jpeg',version:'1.3.0',crs:L.CRS.EPSG3857,opacity,maxNativeZoom:17,maxZoom:19,attribution:'IGN · '+epochs[id]})
+ return L.tileLayer('https://www.ign.es/wmts/'+(topo?'mapa-raster':'pnoa-ma')+'?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+(topo?'MTN':'OI.OrthoimageCoverage')+'&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}',{maxNativeZoom:topo?16:18,maxZoom:19,attribution:'© IGN España'})
+}
 function layer(m){
  mode=m;if(!map)return
- if(tiles)tiles.remove();if(air)air.remove();air=null
- $('mapmsg').textContent='';$('blend').hidden=m!=='mix'
- let topo=m==='topo'
- tiles=L.tileLayer('https://www.ign.es/wmts/'+(topo?'mapa-raster':'pnoa-ma')+'?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+(topo?'MTN':'OI.OrthoimageCoverage')+'&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}',{maxNativeZoom:topo?16:18,maxZoom:19,attribution:'© IGN España'}).on('tileerror',mapError)
- if(m!=='past')tiles.addTo(map)
- if(m==='past'||m==='mix'){
- $('blend').querySelector('input').value=50
- air=L.tileLayer.wms('https://www.ign.es/wms/pnoa-historico',{layers:'AMS_1956-1957',format:'image/jpeg',version:'1.3.0',crs:L.CRS.EPSG3857,opacity:m==='mix'?.5:1,maxNativeZoom:17,maxZoom:19,attribution:'IGN · AMS 1956–57'}).on('tileerror',mapError).addTo(map)
+ for(const old of [tiles,air])if(old)old.off('tileerror',mapError).remove()
+ air=null
+ const pair=comparisons[m]
+ $('mapmsg').textContent='';$('blend').hidden=!pair
+ tiles=atlasSource(pair?pair[0]:m).on('tileerror',mapError).addTo(map)
+ if(pair){
+  air=atlasSource(pair[1],opacity56/100).on('tileerror',mapError).addTo(map)
+  $('blend').querySelector('input').value=opacity56
+  fadeEpoch(opacity56)
  }
 }
 
