@@ -9,7 +9,7 @@
 <script>
 'use strict'
 const $=id=>document.getElementById(id),B=(title,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+title+'</button>'
-const teams=['Rastro','Frecuencia','Órbita'],tags=['Huellas','Radio','Fotografía'],key='landerillo-v4',cacheID='landerillo-313'
+const teams=['Rastro','Frecuencia','Órbita'],tags=['Huellas','Radio','Fotografía'],key='landerillo-v4',cacheID='landerillo-410'
 let s=null,tab=0,toastTimer,watch=null,fix=null,map=null,marker=null,pathLine=null,tiles=null,air=null,photos={},scores={},wantPhoto=null,trial=[],tick=null,speech=null,mode='topo'
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4200)}
@@ -47,10 +47,47 @@ null,
 
 const ranges=[[30,55,80,105,130,155,135,110,85,60,35,20],[45,90,145,200,250,300,260,210,160,110,60,25]]
 const sealCodes=['M31','F72','O46']
-function home(){
- return '<small>29 DIC · Operación Landerillo</small><h1>SEÑAL <span class="orange">56</span></h1><p>Un caballo desaparecido. Tres relojes que no coinciden. Y una voz que vuelve a sonar setenta años después. ¿Quién cortó la cuerda de Malatao?</p><article><div class="row"><b>12 misiones</b><b>3 equipos</b><b>9 turnos extra</b></div><p class="muted">Un adulto y un móvil por patrulla. Usad el mismo recorrido y la misma mesa de salida. Repartid brújula, narración, cámara y memoria. Cambiad de operador cada dos pruebas.</p><label>Recorrido<select id="route"><option value="2">Landerillo · solo ida con adulto</option><option value="0">155 m · ida y vuelta</option><option value="1">300 m · ida y vuelta</option></select></label></article><small>Escoge una patrulla distinta en cada móvil</small>'+teams.map((n,j)=>B('0'+(j+1)+' · '+n+'<span>'+tags[j]+' ↗</span>','start('+j+')','team')).join('')+B('Ensayo sin pistas del caso','start(0,true)','alt')+'<details><summary>Preparar la salida</summary><p>Partid con tres minutos de diferencia. Acordad itinerario, hora y recogida. En travesía, repartid las 12 pruebas entre las nueve paradas y la llegada. Abrid Cachés antes de partir. Nunca sigáis el GPS fuera del camino. Si un radio no se alcanza, autorizad el paso manual. No crucéis carreteras ni os aproximéis al agua.</p><p>Una persona será la guardiana. Puede ir en cualquier equipo. Al final pide un argumento a cada patrulla, comparte un recuerdo y da su palabra secreta. Consultad el mensaje del organizador antes de salir.</p><p>Preparad papel y lápiz. El cofre físico es opcional y conserva la combinación de la V2. La sala y el mapa requieren conexión. Podéis jugar sin ellos. Las fotos se pierden al recargar, pero la partida se conserva en este navegador.</p></details>'
+const routeCards=[
+ ['El primer rastro','En Las Palomas, un adulto puede dirigir una búsqueda de hasta 5 minutos en la zona norte si el acceso está despejado. Con o sin hallazgo, dibujad tres referencias de la salida para que otra patrulla reconozca el lugar.'],
+ ['La señal alta','El mensaje cuelga a 6–8 m. Usad una persona como escala y señalad en el aire cuánto serían cuatro veces su altura. ¿Qué altura habéis calculado?'],
+ ['La foto imposible','Desde el camino, jugad con la perspectiva. Haced que una mano parezca sostener la copa de un pino. Enseñad la foto al adulto.'],
+ ['El vigía','Mirad el paisaje durante 15 segundos. Una persona se gira y debe recordar tres detalles que el resto pueda comprobar.'],
+ ['Radio de campaña','Transmitid por relevos al oído la frase «El caballo volvió al pinar con la cuerda cortada». El último la dice en voz alta. Repetid hasta acertar.'],
+ ['Cuando papá era pequeño','Comparad el vuelo de los 80 y el actual. Marcad algo que siga en pie y algo que parezca haber cambiado. Sin cobertura, buscad dos señales de distintas edades en el paisaje.'],
+ ['El mensaje perdido','Reunid a las patrullas. Landerillo recibe el mando. Que elija en secreto un detalle visible desde el camino y dé tres pistas sin nombrarlo. Rastro debe identificarlo. Si falta, elegid otro guía.'],
+ ['La contraseña','El guía inventa un ritmo de cinco golpes con las manos. Otra persona debe reproducirlo de espaldas dos veces sin fallar.'],
+ ['El regreso','Representad en tres fotos cómo un caballo guía a su patrulla a casa. Sin correr, sin mostrar viviendas ni escondites. También vale hacerlo con mímica.']
+]
+function familyData(){
+ const parts=(typeof location==='undefined'?'':location.hash||'').slice(1).split(',')
+ if(parts.length!==8||!parts.every(x=>/^GC[A-Z0-9]{2,10}$/.test(x))||new Set(parts).size!==8)return null
+ parts.splice(6,0,'');return parts
 }
-function start(team,demo=false){s={team,demo,long:+$('route').value,i:0,pts:0,help:0,start:Date.now(),trail:[],open:demo,manual:demo,log:[],bonus:0};save();draw()}
+function fieldCards(){
+ const k=Math.min(8,s.i),codes=s.refs||[]
+ let msg='<h2>Las nueve huellas</h2><p>Una por misión, de la 1 a la 9. Jugad juntos en paradas seguras elegidas por los adultos. La numeración de la serie es temática. No indica posiciones ni orden geográfico.</p><article><b>Solo desde el camino</b><p>Terreno 4,5 en las siete fichas de la serie. No intentéis recuperar los recipientes. Sin trepar, lanzar objetos ni usar pértigas. Cada reto vale 100 puntos aunque no veáis ningún caché.</p></article>'
+ if(!codes.length)msg+='<p>Modo sin fichas. Podéis jugar las nueve pruebas igualmente.</p>'
+ return msg+routeCards.map(([title,task],j)=>{
+ const mine=j%3===s.team,done=s.found?.[j],label=j===0?'Las Palomas Norte · D 1,5 / T 1,5':j===6?'06 · Solo ficción':'Serie 0'+j+' · T 4,5'
+ return '<article '+(j===k?'id="currentCard" style="border:2px solid #bdfa82"':'')+'><small>M'+(j+1)+' · '+teams[j%3]+'</small><h3>'+title+'</h3><div class="muted">'+label+'</div>'+
+ (j>s.i?'<p>Se abre en la misión '+(j+1)+'</p>':'<p>'+task+'</p>'+(codes[j]?'<a href="https://coord.info/'+codes[j]+'" rel="noreferrer" target="_blank">Ficha '+codes[j]+' ↗</a>':'')+
+ (mine?(done?'<p>✓ +100 puntos</p>':'')+(s.end?'':B(done?'Deshacer validación':'Adulto · validar reto +100','validateCard('+j+')',done?'alt':'')):'<p>Ayudad a la patrulla de turno.</p>'))+'</article>'
+ }).join('')+'<p>Solo el hallazgo real con firma se registra en Geocaching. Los retos se quedan en el juego.</p>'
+}
+function validateCard(j){
+ if(!s.family||s.end||j>s.i||!routeCards[j]||j%3!==s.team||!confirm('¿El adulto confirma este cambio de puntuación?'))return
+ s.found??={};s.found[j]=s.found[j]?0:100;s.bonus=Object.values(s.found).reduce((a,b)=>a+b,0);save();sendScore();draw()
+}
+function familyTurn(){
+ if(!s.family||s.end||s.open)return ''
+ let j=s.i
+ return B(j<9?'Huella '+(j+1)+' · '+teams[j%3]+(j%3===s.team?' · vuestro turno':''):'Revisar huellas antes del final','go(5)','alt')
+}
+
+function home(){
+ return '<small>29 DIC · Operación Landerillo</small><h1>SEÑAL <span class="orange">56</span></h1><p>Un caballo desaparecido. Tres relojes que no coinciden. Y una voz que vuelve a sonar setenta años después. ¿Quién cortó la cuerda de Malatao?</p><article><div class="row"><b>12 misiones</b><b>3 equipos</b><b>9 turnos extra</b></div><p class="muted">Un adulto y un móvil por patrulla. Usad el mismo recorrido y la misma mesa de salida. Repartid brújula, narración, cámara y memoria. Cambiad de operador cada dos pruebas.</p><label>Juego extra<select id="game"><option value="family">Huellas · familiar desde el camino</option><option value="custom">Otros cachés · lista propia GPX</option></select></label>'+(familyData()?'<p>✓ 8 fichas recibidas · 1 reto de ficción</p>':'')+'<label>Recorrido<select id="route"><option value="2">Landerillo · solo ida con adulto</option><option value="0">155 m · ida y vuelta</option><option value="1">300 m · ida y vuelta</option></select></label></article><small>Escoge una patrulla distinta en cada móvil</small>'+teams.map((n,j)=>B('0'+(j+1)+' · '+n+'<span>'+tags[j]+' ↗</span>','start('+j+')','team')).join('')+B('Ensayo sin pistas del caso','start(0,true)','alt')+'<details><summary>Preparar la salida</summary><p>En modo familiar salid juntos. En modo GPX podéis salir escalonados. Acordad itinerario, hora y recogida. En travesía, repartid las 12 pruebas entre las nueve paradas y la llegada. Abrid Cachés antes de partir y en cada parada. Nunca sigáis el GPS fuera del camino. Si un radio no se alcanza, autorizad el paso manual. No crucéis carreteras ni os aproximéis al agua.</p><p>Una persona será la guardiana. Puede ir en cualquier equipo. Al final pide un argumento a cada patrulla, comparte un recuerdo y da su palabra secreta. Consultad el mensaje del organizador antes de salir.</p><p>Preparad papel y lápiz. El cofre físico es opcional y conserva la combinación de la V2. La sala y el mapa requieren conexión. Podéis jugar sin ellos. Las fotos se pierden al recargar, pero la partida se conserva en este navegador.</p></details>'
+}
+function start(team,demo=false){s={team,demo,family:!demo&&$('game').value==='family',refs:familyData(),long:+$('route').value,i:0,pts:0,help:0,start:Date.now(),trail:[],open:demo,manual:demo,log:[],bonus:0};save();draw()}
 function reset(){if(s.demo||confirm('¿Borrar solo esta partida y sus fotos de este móvil?')){stopGPS();leave();photos={};scores={};s=null;fix=null;save();go(0)}}
 function go(t){tab=t;draw()}
 function draw(){
@@ -62,6 +99,7 @@ function draw(){
  $('tools').innerHTML=s?B(s.demo?'Terminar ensayo':'Reiniciar en este móvil','reset()','alt'):'<p>Ficción inspirada en una leyenda familiar · <a href="../v3/">V3</a> · <a href="../">Expedición 02</a></p>'
  if(s){if(tab===1&&s.maps)loadMap();updatePosition();updateRoom();clock()}
  window.scrollTo(0,0)
+ if(s?.family&&tab===5&&s.i>0)$('currentCard')?.scrollIntoView?.({block:'start'})
 }
 function slots(){return s.list||Array.from({length:9},()=>({code:''}))}
 function guidance(c){
@@ -77,7 +115,7 @@ function refreshHunt(){
  $('timer').textContent=t?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'Tiempo · parad la búsqueda y seguid el camino'
  }
 }
-function hunts(){
+function hunts(){if(s.family)return fieldCards()
  const list=slots()
  return '<small>Operación Landerillo · +'+s.bonus+' pts</small><h2>El rastro del caballo</h2><p>El caballo dejó tres huellas para cada patrulla. Buscad solo en vuestras paradas, en orden desde la salida. Los demás preparan su próxima misión. Máximo 8 minutos por intento.</p>'+
  (!s.list?'<article>9 turnos orientativos, sin ubicaciones verificadas. Acordad el mismo orden en los tres móviles con la app oficial.</article>':'')+
@@ -140,9 +178,9 @@ function mission(){
  if(s.i===12)return finale()
  let i=s.i,c=s.demo?['Prueba de radio','Simulación de la central. La frecuencia solo se abre si recordáis la secuencia.','Pulsad los símbolos en el orden indicado. Esta práctica no desvela el misterio.']:chapters[i]
  let out='<small>'+(i+1).toString().padStart(2,'0')+' · '+(s.demo?'Ensayo':s.long===2?'TRAVESÍA':i<6?'IDA':'VUELTA')+'</small><h2>'+c[0]+'</h2>'
- if(!s.open)return out+gate()
+ if(!s.open)return out+familyTurn()+gate()
  let q=puzzles[i]?.[s.team],mem=s.demo||!q
- return out+'<article class="note"><small>Radio Malatao / '+tags[s.team]+'</small><p>'+c[1]+'</p>'+B('▶ Escuchar el parte','radio()','alt')+'</article><p>'+c[2]+'</p>'+(i===11?'<article><small>Solo para '+teams[s.team]+'</small><p>'+facts[s.team]+'</p></article>':'')+([0,4,7,10].includes(i)&&!s.demo?B('▣ Ir a la cámara y al mural','go(3)','alt'):'')+(i===1?B('Comparar el vuelo y el PNOA','go(1)','alt')+familyCard():'')+
+ return out+(s.family?B('Huellas · Cachés','go(5)','alt'):'')+'<article class="note"><small>Radio Malatao / '+tags[s.team]+'</small><p>'+c[1]+'</p>'+B('▶ Escuchar el parte','radio()','alt')+'</article><p>'+c[2]+'</p>'+(i===11?'<article><small>Solo para '+teams[s.team]+'</small><p>'+facts[s.team]+'</p></article>':'')+([0,4,7,10].includes(i)&&!s.demo?B('▣ Ir a la cámara y al mural','go(3)','alt'):'')+(i===1?B('Comparar el vuelo y el PNOA','go(1)','alt')+familyCard():'')+
  (!s.checked?B(s.demo?'Entrenar memoria':'Reto hecho · resolver enigma','checkTask()'):
  '<article><small>En juego · '+value()+' puntos</small>'+(mem?'<div id="memory">'+B('Reproducir señal','sequence()')+'</div>':'<form onsubmit="answer();return false"><label><p>'+q[0]+'</p><input required id="ans" autocomplete="off" placeholder="Vuestra respuesta"></label><button>Comprobar</button></form>')+'<output id="feedback"></output>'+(s.help?'<p>'+(mem?'Ahora la señal es más corta.':q[2])+'</p>':'')+(s.help===2?B('Resolver con ayuda · 40 pts','win()','hot'):B(s.help?'Pedir rescate · quedan 40 pts':'Pista · quedan 75 pts','hint()','alt'))+'</article>')
 }
